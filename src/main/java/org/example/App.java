@@ -31,11 +31,9 @@ public class App {
         Context context = tomcat.addContext("", null);
         DispatcherServlet dispatcherServlet = new DispatcherServlet(webContext);
 
-        // ✅ 只 add 一次，拿到wrapper设置启动加载
         Wrapper wrapper = Tomcat.addServlet(context, "dispatcher", dispatcherServlet);
         wrapper.setLoadOnStartup(1);
 
-        // 只做映射，不要再addServlet
         context.addServletMappingDecoded("/", "dispatcher");
 
         tomcat.start();
