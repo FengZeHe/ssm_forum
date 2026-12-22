@@ -2,12 +2,11 @@ package org.example.web;
 
 import org.example.entity.Book;
 import org.example.service.BookService;
-import org.springframework.context.annotation.Configuration;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@Configuration
+@RestController
 @RequestMapping("/api/book")
 public class BookController {
 

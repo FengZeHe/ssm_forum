@@ -7,8 +7,8 @@ public class Book {
     private String title;
     private String author;
     private String price;
-    private String book_desc;
-    private String book_release;
+    private String bookDesc;
+    private String bookRelease;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
     private Integer createdBy;
@@ -17,14 +17,14 @@ public class Book {
     public Book() {
     }
 
-    public Book(Integer id, String title, String author, String price, String book_desc, String book_release,
+    public Book(Integer id, String title, String author, String price, String bookDesc, String bookRelease,
                 LocalDateTime createdAt, LocalDateTime updatedAt, Integer createdBy, Integer updatedBy) {
         this.id = id;
         this.title = title;
         this.author = author;
         this.price = price;
-        this.book_desc = book_desc;
-        this.book_release = book_release;
+        this.bookDesc = bookDesc;
+        this.bookRelease = bookRelease;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
         this.createdBy = createdBy;
@@ -38,8 +38,8 @@ public class Book {
                 ", title='" + title + '\'' +
                 ", author='" + author + '\'' +
                 ", price='" + price + '\'' +
-                ", desc='" + book_desc + '\'' +
-                ", release='" + book_release + '\'' +
+                ", desc='" + bookDesc + '\'' +
+                ", release='" + bookRelease + '\'' +
                 ", createdAt=" + createdAt +
                 ", updatedAt=" + updatedAt +
                 ", createdBy=" + createdBy +
@@ -79,20 +79,20 @@ public class Book {
         this.price = price;
     }
 
-    public String getBook_desc() {
-        return book_desc;
+    public String getBookDesc() {
+        return bookDesc;
     }
 
-    public void setBook_desc(String book_desc) {
-        this.book_desc = book_desc;
+    public void setBookDesc(String bookDesc) {
+        this.bookDesc = bookDesc;
     }
 
-    public String getBook_release() {
-        return book_release;
+    public String getBookRelease() {
+        return bookRelease;
     }
 
-    public void setBook_release(String book_release) {
-        this.book_release = book_release;
+    public void setBookRelease(String bookRelease) {
+        this.bookRelease = bookRelease;
     }
 
     public LocalDateTime getCreatedAt() {

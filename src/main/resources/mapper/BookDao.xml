@@ -5,9 +5,15 @@
         "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
 <mapper namespace="org.example.dao.BookDao">
+    <resultMap id="bookResultMap" type="Book" autoMapping="true">
+        <id property="id" column="id"/>
+        <result property="createdBy" column="create_by"/>
+        <result property="updatedBy" column="update_by"/>
+    </resultMap>
+
     <insert id="insert" parameterType="Book" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO book(title,author,price,book_desc,book_release,created_at,updated_at,create_by,update_by)
-        VALUES (#{title},#{author},#{price},#{book_desc},#{book_release},NOW(),NOW(),#{createBy},#{updateBy})
+        VALUES (#{title},#{author},#{price},#{bookDesc},#{bookRelease},NOW(),NOW(),#{createdBy},#{updatedBy})
     </insert>
 
     <delete id="deleteById" parameterType="int">
@@ -18,21 +24,22 @@
         UPDATE book
         SET title = #{title},
             author = #{author},
-            book_desc = #{book_desc},
-            book_release = #{book_release},
+            price = #{price},
+            book_desc = #{bookDesc},
+            book_release = #{bookRelease},
             updated_at = NOW(),
-            update_by = #{updateBy}
+            update_by = #{updatedBy}
         WHERE id = #{id}
     </update>
 
-    <select id="selectById" parameterType="int" resultType="book">
-        SELECT id,title,author,price,book_desc,book_release,created_at,updated_at,creat_by,update_by
+    <select id="selectById" parameterType="int" resultMap="bookResultMap">
+        SELECT id,title,author,price,book_desc,book_release,created_at,updated_at,create_by,update_by
         FROM book
         WHERE id = #{id}
     </select>
 
-    <select id="selectAll" resultType="Book">
-        SELECT id,title,author,price,book_desc,book_release,created_at,updated_at,creat_by,update_by
+    <select id="selectAll" resultMap="bookResultMap">
+        SELECT id,title,author,price,book_desc,book_release,created_at,updated_at,create_by,update_by
         FROM book
         ORDER BY id
     </select>
