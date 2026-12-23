@@ -7,6 +7,22 @@
   <version>1.0-SNAPSHOT</version>
   <name>ssmForum</name>
   <url>http://maven.apache.org</url>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.13.0</version>
+        <configuration>
+          <!-- 等价于 javac -parameters，保留方法参数名，Spring 6.1+ 绑定 @PathVariable/@RequestParam 需要 -->
+          <parameters>true</parameters>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+
+
   <properties>
     <maven.compiler.release>17</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -86,3 +102,5 @@
     </dependency>
   </dependencies>
 </project>
+
+
