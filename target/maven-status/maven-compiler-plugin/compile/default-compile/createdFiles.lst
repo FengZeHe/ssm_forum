@@ -1,0 +1,9 @@
+org/example/dao/impl/BookDaoImpl.class
+org/example/web/PingController.class
+org/example/App.class
+org/example/service/impl/BookServiceImpl.class
+org/example/config/WebAppInitializer.class
+org/example/dao/BookDao.class
+org/example/config/WebConfig.class
+org/example/service/BookService.class
+org/example/AppConfig.class
