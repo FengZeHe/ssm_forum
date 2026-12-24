@@ -34,6 +34,7 @@ public class AppConfig {
     }
     /*
         MyBatis 核心工厂，组装xml、数据源、mybatis配置
+        主要是这个
      */
 
     @Bean
@@ -41,17 +42,26 @@ public class AppConfig {
         SqlSessionFactoryBean factoryBean = new SqlSessionFactoryBean();
         factoryBean.setDataSource(dataSource);
 
-        // XML Mapper 相关配置：实体别名包 + XML 文件位置
-        factoryBean.setTypeAliasesPackage("org.example.entity");
-        factoryBean.setMapperLocations(
-                new PathMatchingResourcePatternResolver().getResources("classpath*:mapper/*.xml"));
 
         org.apache.ibatis.session.Configuration configuration = new org.apache.ibatis.session.Configuration();
-        configuration.setMapUnderscoreToCamelCase(true);                              // created_at -> createdAt
-        configuration.setLogImpl(org.apache.ibatis.logging.stdout.StdOutImpl.class);  // 控制台打印 SQL
-        factoryBean.setConfiguration(configuration);
+        configuration.setMapUnderscoreToCamelCase(true);
 
+        configuration.setLogImpl(org.apache.ibatis.logging.stdout.StdOutImpl.class);
+        factoryBean.setConfiguration(configuration);
         return factoryBean.getObject();
+
+
+        // XML Mapper 相关配置：实体别名包 + XML 文件位置
+//        factoryBean.setTypeAliasesPackage("org.example.entity");
+//        factoryBean.setMapperLocations(
+//                new PathMatchingResourcePatternResolver().getResources("classpath*:mapper/*.xml"));
+//
+//        org.apache.ibatis.session.Configuration configuration = new org.apache.ibatis.session.Configuration();
+//        configuration.setMapUnderscoreToCamelCase(true);                              // created_at -> createdAt
+//        configuration.setLogImpl(org.apache.ibatis.logging.stdout.StdOutImpl.class);  // 控制台打印 SQL
+//        factoryBean.setConfiguration(configuration);
+//
+//        return factoryBean.getObject();
     }
 
     @Bean

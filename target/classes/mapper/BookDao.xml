@@ -44,6 +44,4 @@
         ORDER BY id
     </select>
 
-
-
 </mapper>
